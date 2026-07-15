@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+</head>
+
+
+<body>
+	<div th:fragment="layout-header" class="container">
+		<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+		<h1 th:class="site_title">shared shop</h1>
+		<div th:if="${session.user != null and session.user.authority == 2}" class="user_info">
+			<a th:href="@{/client/user/detail}" th:text="${session.user.name}"></a>さん |
+			<span th:unless="${#strings.contains(session.user.name, '(出品者)')}">
+				<a th:href="@{/seller/user/regist}">出品者申請</a> | </span>
+			<!-- ////////////////////////////////// -->
+			<a href="javascript:void(0);" id="logoutTrigger">
+				<img th:src="@{/images/Logout.png}" alt="Logout" width="30px" class="logout_img" />
+			</a>
+
+			<!-- 🔴 ここからモーダルのコードを追記 -->
+			<div id="logoutModal" class="modal_overlay">
+				<div class="modal_content">
+					<!-- ハンドメイドショップらしい優しいメッセージ -->
+					<p class="modal_text">ログアウトしますか？<br></p>
+					<div class="modal_btns">
+						<!-- キャンセルボタン -->
+						<button id="modalCancel" class="btn_cancel">戻る</button>
+						<!-- 実際のログアウトを行うリンクボタン -->
+						<a th:href="@{/logout}" class="btn_confirm">ログアウト</a>
+					</div>
+				</div>
+			</div>
+			<script>
+				document.addEventListener('DOMContentLoaded', function () {
+					const trigger = document.getElementById('logoutTrigger');
+					const modal = document.getElementById('logoutModal');
+					const cancelBtn = document.getElementById('modalCancel');
+
+					// ログアウトアイコンをクリックしたらモーダルを表示
+					trigger.addEventListener('click', function (e) {
+						e.preventDefault();
+						modal.classList.add('is_open');
+					});
+
+					// 「戻る」ボタンをクリックしたらモーダルを非表示
+					cancelBtn.addEventListener('click', function () {
+						modal.classList.remove('is_open');
+					});
+
+					// モーダルの外側の黒い背景をクリックしても閉じるようにする（親切設計）
+					modal.addEventListener('click', function (e) {
+						if (e.target === modal) {
+							modal.classList.remove('is_open');
+						}
+					});
+				});
+			</script>
+			<!-- //////////////////////////////////////// -->
+		</div>
+		<div th:if="${session.user != null and (session.user.authority == 0 or session.user.authority == 1)}"
+			class="user_info">
+			<a th:href="@{/admin/user/detail/{id}(id=${session.user.id})}" th:text="${session.user.name}"></a>さん | <a
+				th:href="@{/logout}" th:text="#{logout}"></a>
+		</div>
+		<div th:if="${session.user == null}" class="user_info">
+			<a th:href="@{/login}" th:text="#{login}"></a> | <a th:href="@{/client/user/regist/input/init}"
+				th:text="#{client.regist}"></a>
+		</div>
+	</div>
+</body>
+
+</html>

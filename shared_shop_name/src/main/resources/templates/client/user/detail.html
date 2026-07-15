@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout_5block :: layout(~{::title},~{::body/content()})}">
+
+<head>
+	<title th:text="#{user}+#{title.detail}+' | '+ #{shop.title}"> </title>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" type="text/css" href="../../../static/css/layout.css">
+	<link rel="stylesheet" type="text/css" href="../../../static/css/stylesheet.css">
+</head>
+
+<body class="user">
+
+	<div class="container">
+
+		<article class="main">
+			<h2 class="title" th:text="#{user}+#{title.detail}">会員詳細</h2>
+
+			<div class="info_form_area">
+				<div class="detail_area">
+					<ul class="input_list" th:object=${userBean}>
+						<li>
+							<span class="input_title">メールアドレス</span>
+							<span class="input_value" th:text="*{email}"></span>
+						</li>
+						<li>
+							<span class="input_title">氏名</span>
+							<span class="input_value" th:text="*{name}"></span>
+						</li>
+						<li>
+							<span class="input_title">郵便番号</span>
+							<span class="input_value" th:text="*{postalCode}"></span>
+						</li>
+						<li>
+							<span class="input_title">住所</span>
+							<span class="input_value" th:text="*{address}"></span>
+						</li>
+						<li>
+							<span class="input_title">電話番号</span>
+							<span class="input_value" th:text="*{phoneNumber}"></span>
+						</li>
+					</ul>
+				</div>
+
+				<div class="detail_button_area">
+					<form th:action="@{/}" method="post">
+						<input type="submit" value="戻る" class="back_button" />
+					</form>
+					<form th:action="@{/client/user/update/input}" method="post">
+						<input type="submit" value="変更" />
+					</form>
+					<form th:action="@{/client/user/delete/check}" method="post">
+						<input type="submit" value="退会" class="delete" />
+					</form>
+				</div>
+			</div>
+		</article>
+	</div>
+
+	<footer>
+		<small class="copyright">
+
+			Copyright(C) System Shared co., ltd, ALL Rights Reserved
+		</small>
+	</footer>
+</body>
+
+</html>

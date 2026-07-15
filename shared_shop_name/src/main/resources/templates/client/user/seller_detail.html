@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout_5block :: layout(~{::title},~{::body/content()})}">
+
+<head>
+	<title th:text="#{user}+#{title.detail}+' | '+ #{shop.title}"> </title>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" type="text/css" href="../../../static/css/layout.css">
+	<link rel="stylesheet" type="text/css" href="../../../static/css/stylesheet.css">
+</head>
+
+<body class="user">
+<!--	<header>-->
+<!--		<div class="container">-->
+<!--			<h1 class="site_title">シェアードショップ</h1>-->
+<!--			<div class="user_info" th:if="${userBean != null}">-->
+<!--				<a th:href="@{/client/user/detail}" th:text="#{user} + さん | "></a>-->
+<!--				<a th:href="@{/logout}">ログアウト</a>-->
+<!--			</div>-->
+<!--			<div class="user_info" th:unless="${userBean != null}">-->
+<!--				<a th:href="@{/shared_shop/login}">ログイン</a>-->
+<!--				<a th:href="@{/user/regist/input/init}"> | 新規会員登録</a>-->
+<!--			</div>-->
+<!--		</div>-->
+<!--	</header>-->
+
+<!--	<nav class="navi_area">-->
+<!--		<ul class="navi_menu">-->
+<!--			<li><a href="http://localhost:55000/shared_shop/">トップ</a></li>-->
+<!--			<li><a href="http://localhost:55000/shared_shop/client/item/list/1">商品一覧</a></li>-->
+<!--			<li><a href="http://localhost:55000/shared_shop/client/basket/list">買い物かご</a></li>-->
+
+<!--			<li><a href="http://localhost:55000/shared_shop/client/order/list">注文一覧</a></li>-->
+
+<!--		</ul>-->
+<!--	</nav>-->
+	<div class="container">
+
+		<aside class="search_and_seller_menu">
+
+<!--			<div class="menu_list">-->
+
+<!--				<h2 class="title">出品者用メニュー</h2>-->
+<!--				<ul class="menu">-->
+<!--					<li>-->
+<!--						<a href="http://localhost:55000/shared_shop/admin/category/list" class="display_list">出品</a>-->
+<!--					</li>-->
+<!--					<li>-->
+<!--						<a href="http://localhost:55000/shared_shop/admin/user/list" class="display_list">出品一覧表示</a>-->
+<!--					</li>-->
+<!--					<li>-->
+<!--						<a href="http://localhost:55000/shared_shop/admin/item/list" class="display_list">出品編集</a>-->
+<!--					</li>-->
+<!--					<li>-->
+<!--						<a href="http://localhost:55000/shared_shop/admin/item/list" class="display_list">出品削除</a>-->
+<!--					</li>-->
+<!--					<li>-->
+<!--						<a href="http://localhost:55000/shared_shop/admin/order/list" class="display_list">注文一覧表示</a>-->
+<!--					</li>-->
+<!--				</ul>-->
+
+<!--				<div>-->
+
+				
+
+		</aside>
+
+		<article class="main">
+			<h2 class="title" th:text="#{user}+#{title.detail}">会員詳細</h2>
+
+			<div class="info_form_area">
+				<div class="detail_area">
+					<ul class="input_list" th:object=${userBean}>
+						<li>
+							<span class="input_title">メールアドレス</span>
+							<span class="input_value" th:text="*{email}"></span>
+						</li>
+						<li>
+							<span class="input_title">氏名</span>
+							<span class="input_value" th:text="*{name}"></span>
+						</li>
+						<li>
+							<span class="input_title">郵便番号</span>
+							<span class="input_value" th:text="*{postalCode}"></span>
+						</li>
+						<li>
+							<span class="input_title">住所</span>
+							<span class="input_value" th:text="*{address}"></span>
+						</li>
+						<li>
+							<span class="input_title">電話番号</span>
+							<span class="input_value" th:text="*{phoneNumber}"></span>
+						</li>
+					</ul>
+				</div>
+
+				<div class="detail_button_area">
+					<form th:action="@{/}" method="post">
+						<input type="submit" value="戻る" class="back_button" />
+					</form>
+					<form th:action="@{/client/user/update/input}" method="post">
+						<input type="submit" value="変更" />
+					</form>
+					<form th:action="@{/client/user/delete/check}" method="post">
+						<input type="submit" value="退会" class="delete" />
+					</form>
+				</div>
+			</div>
+		</article>
+	</div>
+
+	<footer>
+		<small class="copyright">
+
+			Copyright(C) System Shared co., ltd, ALL Rights Reserved
+		</small>
+	</footer>
+</body>
+
+</html>

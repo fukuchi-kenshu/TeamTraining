@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout_5block :: layout(~{::title},~{::body/content()})}">
+
+<head>
+	<title th:text="#{item}+#{title.list}+' | '+ #{shop.title}"> </title>
+	<meta charset="UTF-8" />
+</head>
+
+
+<body class="admin item_list_admin">
+<div class="item_list_admin">
+	<h2 th:class="title" th:text="出品商品"></h2>
+		
+	<!--/* 登録なしメッセージ */-->
+	<div th:if="${#lists.isEmpty(items)}">
+		<p th:text="#{msg.admin.list.none(#{item})}"></p>
+	</div>
+
+
+	<!--/* 一覧表示 */-->
+	<div class="item_list_table">
+	<table class="list_table item_list" th:if="!${#lists.isEmpty(items)}">
+		<tbody>
+		<tr>
+			<th>[[#{data.id}]]</th>
+			<th>[[#{itemForm.name}]]</th>
+			<th>[[#{itemForm.price}]]</th>
+			<th>[[#{data.category}]]</th>
+			<th>[[#{data.operate}]]</th>
+		</tr>
+		<!--/* 商品情報 */-->
+		<tr th:each="item: ${items}">
+			<td th:text="${item.id}"></td>
+			<td><a th:href="@{/seller/item/detail/{id}(id=${item.id})}" th:text="${item.name}"></a></td>
+			<td th:text="${item.price}"></td>
+			<td th:text="${item.category.name}"></td>
+			<td>
+				<form th:action="@{/seller/item/update/input/{id}(id=${item.id})}" method="post">
+					<input type="submit" value="変更" />
+				</form>
+				<form th:action="@{/seller/item/delete/check/{id}(id=${item.id})}" method="post">
+					<input type="submit" value="削除" class="delete" />
+				</form>
+			</td>
+		</tr>
+		</div>
+		</tbody>
+	</table>
+	</div>
+</body>
+
+</html>

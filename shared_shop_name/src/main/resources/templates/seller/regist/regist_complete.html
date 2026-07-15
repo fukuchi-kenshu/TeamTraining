@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout_5block :: layout(~{::title},~{::body/content()})}">
+	
+<head>
+	<title th:text="出品者申請完了+' | '+ #{shop.title}"> </title>
+	<meta charset="UTF-8">
+</head>
+
+<body class="regist_complete_seller">
+	<h2 th:class="title">出品者申請完了</h2>
+	<p class="complete_message">出品者申請が完了しました。</p>
+		<p class="complete_link"><a th:href="@{/}">トップへ戻る</a></p>
+
+</body>
+</html>

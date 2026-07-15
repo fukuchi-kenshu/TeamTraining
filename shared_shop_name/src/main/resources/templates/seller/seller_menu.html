@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout_3block :: layout(~{::title},~{::body/content()})}">
+
+<head>
+	<meta charset="UTF-8" />
+	<title th:text="#{seller.menu}+' | '+ #{shop.title}"> </title>
+</head>
+
+<body class="seller seller_menu">
+	<div class="seller_menu">
+		<dl class="seller_menu_list">
+			<dt class="title_area_no_shadow" th:text="出品者用メニュー"></dt>
+			<div class="link_area_containe">
+				<dd class="link_area"><a th:href="@{/seller/item/regist/input}">出品登録</a></dd>
+				<dd class="link_area"><a th:href="@{/seller/item/list}">出品商品一覧</a></dd>
+			</th:block>
+			</div>
+		</dl>
+	</div>
+</body>
+
+</html>
